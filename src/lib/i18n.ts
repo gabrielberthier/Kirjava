@@ -35,20 +35,15 @@ const ptBR = {
 	},
 	skip: 'Pular para o conteúdo',
 	theme: { toDark: 'Usar tema escuro', toLight: 'Usar tema claro' },
-	cover: {
-		kicker: 'Escritos de',
-		footer: 'São Luís — MA'
-	},
+	menu: { open: 'Menu', title: 'Navegação', close: 'Fechar menu' },
 	home: {
 		title: 'Gabriel Berthier',
 		role: 'Desenvolvedor full stack, músico wannabe, escritor e pai da Maria Julia.',
 		intro:
 			'Um dev vivendo em São Luís (MA), Brazilzilzil. Construo microsserviços em Python, Node.js e Go na nuvem, faço mestrado em Computação Aplicada no IFMA e escrevo ora ou outra sobre coisas de que gosto.',
-		readWriting: 'Ler os escritos',
-		aboutMe: 'Sobre mim',
-		lineTitle: 'Na corda',
-		lineText: 'Os escritos mais recentes, pendurados como folhetos de cordel.',
+		recent: 'Escritos recentes',
 		allWriting: 'Ver todos os escritos',
+		follow: (network: string) => `Seguir no ${network}`,
 		pathTitle: 'Trajetória',
 		githubTitle: 'Mexendo no GitHub',
 		githubEmpty: 'Não consegui buscar os repositórios agora.',
@@ -59,7 +54,8 @@ const ptBR = {
 	writing: {
 		title: 'Escritos',
 		text: 'Tecnologia, arquitetura de software e o que mais eu quiser. Tudo num lugar só, em ordem de publicação.',
-		empty: 'Nenhum escrito publicado ainda.'
+		empty: 'Nenhum escrito publicado ainda.',
+		read: 'Ler escrito'
 	},
 	post: {
 		back: 'Todos os escritos',
@@ -70,7 +66,8 @@ const ptBR = {
 		discuss: 'Comentários? Responda por e-mail.',
 		previous: 'Anterior',
 		next: 'Próximo',
-		writtenIn: 'Escrito em'
+		writtenIn: 'Escrito em',
+		backLabel: 'Voltar para os escritos'
 	},
 	projects: {
 		title: 'Projetos',
@@ -87,7 +84,9 @@ const ptBR = {
 	speaking: {
 		title: 'Palestras',
 		text: 'Gravações de conversas que dei sobre desenvolvimento de software.',
-		play: 'Assistir à palestra'
+		play: 'Assistir à palestra',
+		watch: 'Assistir',
+		section: 'Palestras gravadas'
 	},
 	about: {
 		title:
@@ -110,7 +109,7 @@ const ptBR = {
 		photoAlt: 'Gabriel Berthier, de óculos redondos, sorrindo de canto.'
 	},
 	notFound: {
-		title: 'Este folheto não está na corda.',
+		title: 'Página não encontrada',
 		text: 'A página que você procurou não existe ou mudou de lugar.',
 		home: 'Voltar ao início',
 		error: 'Algo deu errado ao montar esta página.'
@@ -134,20 +133,15 @@ const enUS: Dictionary = {
 	},
 	skip: 'Skip to content',
 	theme: { toDark: 'Use dark theme', toLight: 'Use light theme' },
-	cover: {
-		kicker: 'Writing by',
-		footer: 'São Luís — MA'
-	},
+	menu: { open: 'Menu', title: 'Navigation', close: 'Close menu' },
 	home: {
 		title: 'Gabriel Berthier',
 		role: "Full stack developer, wannabe musician, writer and Maria Julia's father.",
 		intro:
 			"A developer based in São Luís, Brazil. I build microservices in Python, Node.js and Go on the cloud, I'm working on a master's in Applied Computing at IFMA, and I write now and then about things I like, mostly in Portuguese.",
-		readWriting: 'Read the writing',
-		aboutMe: 'About me',
-		lineTitle: 'On the line',
-		lineText: 'The latest pieces, hung like cordel pamphlets at a market stall.',
+		recent: 'Recent writing',
 		allWriting: 'See all writing',
+		follow: (network: string) => `Follow on ${network}`,
 		pathTitle: 'Work',
 		githubTitle: 'Tinkering on GitHub',
 		githubEmpty: "Couldn't load the repositories right now.",
@@ -158,7 +152,8 @@ const enUS: Dictionary = {
 	writing: {
 		title: 'Writing',
 		text: 'Technology, software architecture and whatever else I feel like, newest first. Most pieces are in Portuguese.',
-		empty: 'Nothing published yet.'
+		empty: 'Nothing published yet.',
+		read: 'Read article'
 	},
 	post: {
 		back: 'All writing',
@@ -169,7 +164,8 @@ const enUS: Dictionary = {
 		discuss: 'Thoughts? Reply by email.',
 		previous: 'Previous',
 		next: 'Next',
-		writtenIn: 'Written in'
+		writtenIn: 'Written in',
+		backLabel: 'Back to all writing'
 	},
 	projects: {
 		title: 'Projects',
@@ -186,7 +182,9 @@ const enUS: Dictionary = {
 	speaking: {
 		title: 'Speaking',
 		text: 'Recordings of talks I gave about software development.',
-		play: 'Watch the talk'
+		play: 'Watch the talk',
+		watch: 'Watch video',
+		section: 'Recorded talks'
 	},
 	about: {
 		title:
@@ -209,7 +207,7 @@ const enUS: Dictionary = {
 		photoAlt: 'Gabriel Berthier in round glasses, with a half smile.'
 	},
 	notFound: {
-		title: "This pamphlet isn't on the line.",
+		title: 'Page not found',
 		text: "The page you're looking for doesn't exist or has moved.",
 		home: 'Back to the start',
 		error: 'Something went wrong while building this page.'

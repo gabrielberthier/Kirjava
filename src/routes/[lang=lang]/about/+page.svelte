@@ -1,6 +1,8 @@
 <script lang="ts">
-	import CompanyStamp from '#lib/components/CompanyStamp.svelte'
 	import Seo from '#lib/components/Seo.svelte'
+	import Container from '#lib/components/ui/Container.svelte'
+	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte'
+	import Section from '#lib/components/ui/Section.svelte'
 	import { formatMonth, t } from '#lib/i18n.ts'
 	import {
 		certifications,
@@ -16,298 +18,192 @@
 
 	let { data }: PageProps = $props()
 	const copy = $derived(t(data.lang))
-	const links = [
-		{ label: 'GitHub', href: social.github },
-		{ label: 'Medium', href: social.medium },
-		{ label: 'LinkedIn', href: social.linkedin },
-		{ label: 'X / Twitter', href: social.twitter },
-		{ label: 'Instagram', href: social.instagram }
+	const links: { label: string; href: string; icon: IconName }[] = [
+		{ label: 'GitHub', href: social.github, icon: 'github' },
+		{ label: 'LinkedIn', href: social.linkedin, icon: 'linkedin' },
+		{ label: 'Medium', href: social.medium, icon: 'medium' },
+		{ label: 'X', href: social.twitter, icon: 'x' },
+		{ label: 'Instagram', href: social.instagram, icon: 'instagram' }
 	]
+	const iconClass = (icon: IconName) =>
+		`h-6 w-6 flex-none transition ${
+			icon === 'instagram'
+				? 'stroke-zinc-500 group-hover:stroke-accent-500'
+				: 'fill-zinc-500 group-hover:fill-accent-500'
+		}`
 </script>
 
-<Seo lang={data.lang} title={copy.nav.about} description={copy.about.title} />
+<Seo lang={data.lang} title={copy.nav.about} description={copy.about.paragraphs[0] ?? ''} />
 
-<div class="wrap about">
-	<header class="page-head head">
-		<h1>{copy.about.title}</h1>
-	</header>
+<Container class="mt-16 sm:mt-32">
+	<div class="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
+		<div class="lg:pl-20">
+			<div class="max-w-xs px-2.5 lg:max-w-none">
+				<img
+					src="/img/gabriel.webp"
+					alt={copy.about.photoAlt}
+					width="900"
+					height="1200"
+					sizes="(min-width: 1024px) 32rem, 20rem"
+					class="aspect-square rotate-3 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800"
+				/>
+			</div>
+		</div>
 
-	<figure class="photo">
-		<img src="/img/gabriel.webp" width="900" height="1200" alt={copy.about.photoAlt} />
-	</figure>
+		<div class="lg:order-first lg:row-span-2">
+			<h1 class="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+				{copy.about.title}
+			</h1>
+			<div class="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
+				{#each copy.about.paragraphs as paragraph (paragraph)}
+					<p>{paragraph}</p>
+				{/each}
+			</div>
+		</div>
 
-	<div class="text">
-		{#each copy.about.paragraphs as paragraph, i (i)}
-			<p>{paragraph}</p>
-		{/each}
+		<div class="lg:pl-20">
+			<h2 class="sr-only">{copy.about.elsewhere}</h2>
+			<ul>
+				{#each links as link, i (link.href)}
+					<li class="flex" class:mt-4={i > 0}>
+						<a
+							href={link.href}
+							rel="me"
+							class="group flex text-sm font-medium text-zinc-800 transition hover:text-accent-500 dark:text-zinc-200"
+						>
+							<Icon name={link.icon} class={iconClass(link.icon)} />
+							<span class="ml-4">{copy.home.follow(link.label)}</span>
+						</a>
+					</li>
+				{/each}
+				<li class="mt-8 flex border-t border-zinc-100 pt-8 dark:border-zinc-700/40">
+					<a
+						href={`mailto:${site.email}`}
+						class="group flex text-sm font-medium text-zinc-800 transition hover:text-accent-500 dark:text-zinc-200"
+					>
+						<Icon
+							name="mail"
+							class="h-6 w-6 flex-none stroke-zinc-500 transition group-hover:stroke-accent-500"
+						/>
+						<span class="ml-4">{site.email}</span>
+					</a>
+				</li>
+			</ul>
+		</div>
 	</div>
+</Container>
 
-	<aside class="elsewhere" aria-labelledby="elsewhere-title">
-		<h2 id="elsewhere-title" class="mono">{copy.about.elsewhere}</h2>
-		<ul>
-			{#each links as link (link.href)}
-				<li><a href={link.href} rel="me">{link.label}</a></li>
-			{/each}
-			<li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-		</ul>
-	</aside>
-</div>
+<Container class="mt-24 sm:mt-32">
+	<section id="profile" aria-labelledby="profile-title" class="scroll-mt-8">
+		<header class="max-w-2xl">
+			<h2
+				id="profile-title"
+				class="text-3xl font-bold tracking-tight text-zinc-800 sm:text-4xl dark:text-zinc-100"
+			>
+				{copy.about.profile}
+			</h2>
+		</header>
 
-<section id="profile" class="wrap profile" aria-labelledby="profile-title">
-	<h2 id="profile-title" class="display">{copy.about.profile}</h2>
-
-	<div class="profile-grid">
-		<section aria-labelledby="exp-title">
-			<h3 id="exp-title" class="label mono">{copy.about.experience}</h3>
-			<ol class="timeline">
-				{#each jobs as job, i (job.company + job.from)}
-					<li>
-						<CompanyStamp name={job.company} index={i} />
-						<div class="job">
-							<p class="job-head">
-								<strong>{job.company}</strong>
-								<span>{job.role}</span>
-							</p>
-							<p class="when mono">
+		<div class="mt-16 space-y-20 sm:mt-20">
+			<Section id="experience" title={copy.about.experience}>
+				<ol class="space-y-12">
+					{#each jobs as job (job.company + job.from)}
+						<li class="flex flex-col">
+							<h3 class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+								{job.company}
+								<span class="font-normal text-zinc-500 dark:text-zinc-400">· {job.role}</span>
+							</h3>
+							<p
+								class="relative order-first mb-3 flex items-center pl-3.5 text-sm text-zinc-400 dark:text-zinc-500"
+							>
+								<span class="absolute inset-y-0 left-0 flex items-center" aria-hidden="true">
+									<span class="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500"></span>
+								</span>
 								<time datetime={job.from}>{formatMonth(job.from, data.lang)}</time>
-								–
+								<span class="mx-1.5" aria-hidden="true">—</span>
 								{#if job.to}<time datetime={job.to}>
 										{formatMonth(job.to, data.lang)}
 									</time>{:else}{copy.home.now}{/if}
 							</p>
-							<p class="summary">{job.summary[data.lang]}</p>
-							<p class="stack mono">{job.stack.join(' · ')}</p>
-						</div>
-					</li>
-				{/each}
-			</ol>
-		</section>
+							<p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{job.summary[data.lang]}</p>
+							<ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
+								{#each job.stack as tool (tool)}
+									<li
+										class="rounded-full bg-zinc-100 px-2.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+									>
+										{tool}
+									</li>
+								{/each}
+							</ul>
+						</li>
+					{/each}
+				</ol>
+			</Section>
 
-		<div class="facts">
-			<section aria-labelledby="skills-title">
-				<h3 id="skills-title" class="label mono">{copy.about.skills}</h3>
-				<dl class="skills">
+			<Section id="skills" title={copy.about.skills}>
+				<dl class="space-y-8">
 					{#each skills as group (group.area['en-US'])}
-						<dt>{group.area[data.lang]}</dt>
-						<dd>{group.items.join(', ')}</dd>
+						<div>
+							<dt class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+								{group.area[data.lang]}
+							</dt>
+							<dd class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+								{group.items.join(', ')}
+							</dd>
+						</div>
 					{/each}
 				</dl>
-			</section>
+			</Section>
 
-			<section aria-labelledby="edu-title">
-				<h3 id="edu-title" class="label mono">{copy.about.education}</h3>
-				<ul class="plain">
+			<Section id="education" title={copy.about.education}>
+				<ul class="space-y-8">
 					{#each education as item (item.from)}
 						<li>
-							<strong>{item.degree[data.lang]}</strong>
-							<span class="mono muted">
-								{item.school} · {item.to
-									? `${item.from}–${item.to}`
-									: `${copy.about.since} ${item.from}`}
-							</span>
+							<h3 class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+								{item.degree[data.lang]}
+							</h3>
+							<p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+								{item.school} ·
+								{item.to ? `${item.from}–${item.to}` : `${copy.about.since} ${item.from}`}
+							</p>
 						</li>
 					{/each}
 				</ul>
-			</section>
+			</Section>
 
-			<section aria-labelledby="cert-title">
-				<h3 id="cert-title" class="label mono">{copy.about.certifications}</h3>
-				<ul class="plain">
-					{#each certifications as cert (cert)}<li>{cert}</li>{/each}
-				</ul>
-			</section>
-
-			<section aria-labelledby="lang-title">
-				<h3 id="lang-title" class="label mono">{copy.about.languages}</h3>
-				<ul class="plain">
-					{#each spokenLanguages as item (item.language['en-US'])}
-						<li>{item.language[data.lang]} <span class="muted">· {item.level[data.lang]}</span></li>
+			<Section id="research" title={copy.about.research}>
+				<ul class="space-y-8">
+					{#each research as item (item.name)}
+						<li>
+							<h3 class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+								{item.name}
+							</h3>
+							<p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
+								{item.description[data.lang]}
+							</p>
+						</li>
 					{/each}
 				</ul>
-			</section>
+			</Section>
+
+			<Section id="certifications" title={copy.about.certifications}>
+				<ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+					{#each certifications as cert (cert)}<li>{cert}</li>{/each}
+				</ul>
+			</Section>
+
+			<Section id="languages" title={copy.about.languages}>
+				<ul class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
+					{#each spokenLanguages as item (item.language['en-US'])}
+						<li>
+							<span class="font-medium text-zinc-800 dark:text-zinc-200">
+								{item.language[data.lang]}
+							</span>
+							· {item.level[data.lang]}
+						</li>
+					{/each}
+				</ul>
+			</Section>
 		</div>
-	</div>
-
-	<section class="research" aria-labelledby="research-title">
-		<h3 id="research-title" class="label mono">{copy.about.research}</h3>
-		<ul>
-			{#each research as item (item.name)}
-				<li>
-					<strong>{item.name}</strong>
-					<p>{item.description[data.lang]}</p>
-				</li>
-			{/each}
-		</ul>
 	</section>
-</section>
-
-<style>
-	.about {
-		display: grid;
-		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-		grid-template-areas:
-			'head photo'
-			'text photo'
-			'text elsewhere';
-		gap: 0 clamp(2rem, 6vw, 5rem);
-		align-items: start;
-	}
-	.head {
-		grid-area: head;
-	}
-	.head h1 {
-		font-size: var(--step-3);
-		line-height: 1.05;
-	}
-	.photo {
-		grid-area: photo;
-		margin-top: clamp(2.5rem, 6vw, 5rem);
-		padding: 0.7rem 0.7rem 2.6rem;
-		background: #fbfbf8;
-		rotate: 2deg;
-		box-shadow: 0 24px 36px -26px rgb(0 0 0 / 0.55);
-	}
-	.text {
-		grid-area: text;
-		display: grid;
-		gap: 1.2rem;
-		max-width: var(--measure);
-		font-size: 1.125rem;
-		line-height: 1.75;
-	}
-	.elsewhere {
-		grid-area: elsewhere;
-		margin-top: 2.5rem;
-	}
-	.elsewhere h2 {
-		color: var(--ink-soft);
-		font-size: var(--step--1);
-		margin-bottom: 0.75rem;
-	}
-	.elsewhere ul {
-		display: grid;
-		gap: 0.5rem;
-		padding: 0;
-		list-style: none;
-	}
-	@media (max-width: 52rem) {
-		.about {
-			grid-template-columns: 1fr;
-			grid-template-areas: 'head' 'photo' 'text' 'elsewhere';
-		}
-		.photo {
-			width: min(100%, 20rem);
-			margin: 0 auto 2.5rem;
-		}
-	}
-
-	.profile {
-		margin-top: clamp(4rem, 9vw, 7rem);
-		padding-top: clamp(2.5rem, 5vw, 3.5rem);
-		border-top: 2px solid var(--ink);
-		scroll-margin-top: 1rem;
-	}
-	.profile > h2 {
-		font-size: var(--step-3);
-		line-height: 1;
-	}
-	.profile-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-		gap: 3rem clamp(2rem, 6vw, 5rem);
-		margin-top: 2.5rem;
-	}
-	.label {
-		margin-bottom: 1.1rem;
-		color: var(--ink-soft);
-		font-size: var(--step--1);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-	}
-	.timeline {
-		display: grid;
-		gap: 1.75rem;
-		padding: 0;
-		list-style: none;
-	}
-	.timeline li {
-		display: grid;
-		grid-template-columns: 2.5rem 1fr;
-		gap: 1rem;
-		align-items: start;
-	}
-	.job-head {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.1rem 0.6rem;
-		align-items: baseline;
-	}
-	.job-head span {
-		color: var(--ink-soft);
-	}
-	.when {
-		color: var(--ink-soft);
-	}
-	.summary {
-		margin-top: 0.4rem;
-	}
-	.stack {
-		margin-top: 0.35rem;
-		color: var(--ink-faint);
-		font-size: 0.78rem;
-	}
-	.facts {
-		display: grid;
-		gap: 2.25rem;
-		align-content: start;
-	}
-	.skills {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 0.45rem 1rem;
-		font-size: 0.95rem;
-	}
-	.skills dt {
-		font-weight: 650;
-	}
-	.skills dd {
-		color: var(--ink-soft);
-	}
-	.plain {
-		display: grid;
-		gap: 0.6rem;
-		padding: 0;
-		list-style: none;
-	}
-	.plain strong {
-		display: block;
-		font-weight: 650;
-	}
-	.muted {
-		color: var(--ink-soft);
-	}
-	.research {
-		margin-top: 3rem;
-	}
-	.research ul {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-		gap: 1.5rem 2.5rem;
-		padding: 0;
-		list-style: none;
-	}
-	.research li {
-		padding-left: 1rem;
-		border-left: 3px solid var(--sisal);
-	}
-	.research p {
-		color: var(--ink-soft);
-		font-size: 0.95rem;
-	}
-	@media (max-width: 52rem) {
-		.profile-grid {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
+</Container>

@@ -1,10 +1,9 @@
 # Kirjava
 
-Gabriel Berthier's site and writing. _Kirjava_ is Finnish for "many-coloured";
-posts are shown as cordel pamphlets, each printed on its own paper stock and
-hung on a string.
+Gabriel Berthier's site and writing. The layout follows Tailwind's Spotlight
+template, as the site always has.
 
-Built with SvelteKit 3, Svelte 5 and Vite 8. Every page is prerendered at
+Built with SvelteKit 3, Svelte 5, Vite 8 and Tailwind CSS 4. Every page is prerendered at
 build time; there is no CMS, database or server to keep running.
 
 ## Writing a post
@@ -21,7 +20,6 @@ updated: 2026-01-20 # optional
 tags: [typescript, functional-programming]
 lang: pt-BR # pt-BR (default) or en-US: the language the post is written in
 draft: true # optional: visible in `pnpm dev`, left out of the build
-paper: lilas # optional: canario, rosa, ceu, capim, laranja or lilas
 source: https://… # optional: where else it was published
 ---
 
@@ -69,9 +67,11 @@ the 10 most recent stories.
 - Name, links, jobs, projects, talks and books:
   [`src/lib/site.ts`](src/lib/site.ts)
 - Interface text in Portuguese and English: [`src/lib/i18n.ts`](src/lib/i18n.ts)
-- Colours, type and shared styles: [`src/app.css`](src/app.css)
-- Portrait woodcut, photos and logos are generated from `assets/` with
-  `pnpm images`.
+- Theme, type scale, accent colour and post typography: [`src/app.css`](src/app.css)
+- Shared building blocks (container, card, section, button, icons):
+  [`src/lib/components/ui/`](src/lib/components/ui)
+- The avatar, photos and social preview image are generated from `assets/`
+  with `pnpm images`.
 
 ## Development
 

@@ -1,5 +1,9 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte'
+	import Card from '#lib/components/ui/Card.svelte'
+	import Container from '#lib/components/ui/Container.svelte'
+	import Eyebrow from '#lib/components/ui/Eyebrow.svelte'
+	import Icon from '#lib/components/ui/Icon.svelte'
 	import { formatDate, t } from '#lib/i18n.ts'
 	import { site } from '#lib/site.ts'
 	import type { PageProps } from './$types'
@@ -7,9 +11,9 @@
 	let { data }: PageProps = $props()
 	const copy = $derived(t(data.lang))
 	const post = $derived(data.post)
-	const showToc = $derived(data.headings.filter((h) => h.depth === 2).length >= 3)
+	const sections = $derived(data.headings.filter((h) => h.depth === 2))
 	const wasUpdated = $derived(
-		post.updated && post.updated.slice(0, 10) !== post.date.slice(0, 10)
+		post.updated !== undefined && post.updated.slice(0, 10) !== post.date.slice(0, 10)
 	)
 	const languageName = $derived(t(post.lang).languageName)
 </script>
@@ -22,234 +26,154 @@
 	published={post.date}
 />
 
-<article class="paper-{post.paper}" lang={post.lang}>
-	<header class="post-head">
-		<div class="wrap head-inner">
-			<a class="back mono" href={`/${data.lang}/posts`} lang={data.lang}>← {copy.post.back}</a>
-			<p class="meta mono" lang={data.lang}>
-				<time datetime={post.date}>{formatDate(post.date, data.lang)}</time>
-				<span aria-hidden="true">·</span>
-				<span>{copy.post.minutes(post.minutes)}</span>
-				{#if post.lang !== data.lang}
-					<span aria-hidden="true">·</span>
-					<span>{copy.post.writtenIn} {languageName}</span>
+<Container class="mt-16 lg:mt-32">
+	<div class="xl:relative">
+		<div class="mx-auto max-w-2xl">
+			<a
+				href={`/${data.lang}/posts`}
+				aria-label={copy.post.backLabel}
+				class="group mb-8 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 transition lg:absolute lg:-left-5 lg:-mt-2 lg:mb-0 xl:-top-1.5 xl:left-0 xl:mt-0 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0 dark:ring-white/10 dark:hover:border-zinc-700 dark:hover:ring-white/20"
+			>
+				<Icon
+					name="arrow-left"
+					class="h-4 w-4 stroke-zinc-500 stroke-2 transition group-hover:stroke-zinc-700 dark:stroke-zinc-500 dark:group-hover:stroke-zinc-400"
+				/>
+			</a>
+
+			<article lang={post.lang}>
+				<header class="flex flex-col">
+					<h1
+						class="mt-6 text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100"
+					>
+						{post.title}
+					</h1>
+					<p
+						lang={data.lang}
+						class="order-first flex flex-wrap items-center gap-x-3 text-base text-zinc-400 dark:text-zinc-500"
+					>
+						<span class="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" aria-hidden="true"
+						></span>
+						<time datetime={post.date}>{formatDate(post.date, data.lang)}</time>
+						<span aria-hidden="true">·</span>
+						<span>{copy.post.minutes(post.minutes)}</span>
+						{#if post.lang !== data.lang}
+							<span aria-hidden="true">·</span>
+							<span>{copy.post.writtenIn} {languageName}</span>
+						{/if}
+					</p>
+					{#if post.tags.length}
+						<ul class="mt-6 flex flex-wrap gap-2" aria-label="Tags">
+							{#each post.tags as tag (tag)}
+								<li
+									class="rounded-full bg-zinc-100 px-2.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+								>
+									{tag}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</header>
+
+				{#if sections.length >= 3}
+					<details
+						lang={data.lang}
+						class="group mt-8 rounded-2xl border border-zinc-100 px-6 py-4 dark:border-zinc-700/40"
+					>
+						<summary
+							class="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-zinc-900 dark:text-zinc-100 [&::-webkit-details-marker]:hidden"
+						>
+							{copy.post.contents}
+							<Icon
+								name="chevron-down"
+								class="h-4 w-4 stroke-zinc-400 stroke-2 transition group-open:rotate-180"
+							/>
+						</summary>
+						<ol class="mt-4 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+							{#each sections as heading (heading.id)}
+								<li>
+									<a
+										href={`#${heading.id}`}
+										lang={post.lang}
+										class="hover:text-accent-500 dark:hover:text-accent-400">{heading.text}</a
+									>
+								</li>
+							{/each}
+						</ol>
+					</details>
 				{/if}
-			</p>
-			<h1 class="display">{post.title}</h1>
-			{#if !data.descriptionIsOpening}
-				<p class="lede">{post.description}</p>
-			{/if}
-			{#if post.tags.length}
-				<ul class="tags mono" aria-label="Tags">
-					{#each post.tags as tag (tag)}<li>{tag}</li>{/each}
+
+				<!-- Built from repository Markdown at build time, with raw HTML disabled and the output sanitised. -->
+				<div class="prose mt-8">{@html data.html}</div>
+			</article>
+
+			<footer
+				lang={data.lang}
+				class="mt-16 border-t border-zinc-100 pt-8 text-sm text-zinc-500 dark:border-zinc-700/40 dark:text-zinc-400"
+			>
+				<ul class="flex flex-col gap-2">
+					{#if wasUpdated && post.updated}
+						<li>
+							{copy.post.updated}
+							<time datetime={post.updated}>{formatDate(post.updated, data.lang)}</time>
+						</li>
+					{/if}
+					{#if post.source}
+						<li>
+							<a
+								href={post.source}
+								class="inline-flex items-center gap-1.5 font-medium text-zinc-800 hover:text-accent-500 dark:text-zinc-200 dark:hover:text-accent-400"
+							>
+								<Icon name="medium" class="h-4 w-4 fill-current" />
+								{copy.post.source}
+							</a>
+						</li>
+					{/if}
+					<li>
+						<a
+							href={`mailto:${site.email}?subject=${encodeURIComponent(post.title)}`}
+							class="inline-flex items-center gap-1.5 font-medium text-zinc-800 hover:text-accent-500 dark:text-zinc-200 dark:hover:text-accent-400"
+						>
+							<Icon name="mail" class="h-4 w-4 stroke-current" />
+							{copy.post.discuss}
+						</a>
+					</li>
 				</ul>
-			{/if}
+
+				{#if data.newer || data.older}
+					<nav
+						aria-label={`${copy.post.previous} / ${copy.post.next}`}
+						class="mt-16 grid gap-x-12 gap-y-16 sm:grid-cols-2"
+					>
+						{#if data.older}
+							<Card
+								href={`/${data.lang}/posts/${data.older.slug}`}
+								rel="prev"
+								titleTag="h3"
+								title={data.older.title}
+								lang={data.older.lang === data.lang ? undefined : data.older.lang}
+							>
+								{#snippet eyebrow()}
+									<Eyebrow decorate>← {copy.post.previous}</Eyebrow>
+								{/snippet}
+							</Card>
+						{/if}
+						{#if data.newer}
+							<Card
+								href={`/${data.lang}/posts/${data.newer.slug}`}
+								rel="next"
+								titleTag="h3"
+								title={data.newer.title}
+								lang={data.newer.lang === data.lang ? undefined : data.newer.lang}
+								class="sm:col-start-2"
+							>
+								{#snippet eyebrow()}
+									<Eyebrow decorate>{copy.post.next} →</Eyebrow>
+								{/snippet}
+							</Card>
+						{/if}
+					</nav>
+				{/if}
+			</footer>
 		</div>
-	</header>
-
-	<div class="wrap body" class:has-toc={showToc}>
-		{#if showToc}
-			<nav class="toc" aria-labelledby="toc-title" lang={data.lang}>
-				<p id="toc-title" class="mono">{copy.post.contents}</p>
-				<ol>
-					{#each data.headings.filter((h) => h.depth === 2) as heading (heading.id)}
-						<li><a href={`#${heading.id}`} lang={post.lang}>{heading.text}</a></li>
-					{/each}
-				</ol>
-			</nav>
-		{/if}
-
-		<!-- Built from repository Markdown at build time, with raw HTML disabled and the output sanitised. -->
-		<div class="prose">{@html data.html}</div>
 	</div>
-
-	<footer class="wrap post-foot" lang={data.lang}>
-		<p class="mono">
-			{#if wasUpdated && post.updated}
-				{copy.post.updated} <time datetime={post.updated}>{formatDate(post.updated, data.lang)}</time>.
-			{/if}
-			{#if post.source}
-				<a href={post.source}>{copy.post.source} ↗</a>
-			{/if}
-			<a href={`mailto:${site.email}?subject=${encodeURIComponent(post.title)}`}>{copy.post.discuss}</a>
-		</p>
-
-		{#if data.newer || data.older}
-			<nav class="pager" aria-label={`${copy.post.previous} / ${copy.post.next}`}>
-				{#if data.older}
-					<a class="pager-link paper-{data.older.paper}" href={`/${data.lang}/posts/${data.older.slug}`} rel="prev">
-						<span class="mono">← {copy.post.previous}</span>
-						<span class="display" lang={data.older.lang}>{data.older.title}</span>
-					</a>
-				{/if}
-				{#if data.newer}
-					<a class="pager-link next paper-{data.newer.paper}" href={`/${data.lang}/posts/${data.newer.slug}`} rel="next">
-						<span class="mono">{copy.post.next} →</span>
-						<span class="display" lang={data.newer.lang}>{data.newer.title}</span>
-					</a>
-				{/if}
-			</nav>
-		{/if}
-	</footer>
-</article>
-
-<style>
-	.post-head {
-		background: var(--paper);
-		color: var(--print);
-		filter: brightness(var(--paper-dim));
-		border-bottom: 2px solid var(--print);
-	}
-	.head-inner {
-		padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem);
-		max-width: var(--page);
-	}
-	.back {
-		color: var(--print);
-		text-decoration: none;
-		font-weight: 700;
-	}
-	.back:hover {
-		text-decoration: underline;
-	}
-	.meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-top: clamp(2rem, 5vw, 3.5rem);
-		color: var(--print-soft);
-	}
-	h1 {
-		margin-top: 0.75rem;
-		max-width: 22ch;
-		font-size: var(--step-4);
-		line-height: 1;
-		letter-spacing: -0.015em;
-		hyphens: auto;
-		overflow-wrap: break-word;
-	}
-	.lede {
-		margin-top: 1.25rem;
-		max-width: 40rem;
-		font-size: var(--step-1);
-		line-height: 1.5;
-		color: var(--print-soft);
-	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-top: 1.5rem;
-		padding: 0;
-		list-style: none;
-		font-size: 0.75rem;
-	}
-	.tags li {
-		padding: 0.1rem 0.55rem;
-		border: 1px solid var(--print);
-		border-radius: 99px;
-	}
-
-	.body {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 2rem;
-		padding-top: clamp(2.5rem, 6vw, 4rem);
-	}
-	.body .prose {
-		margin-inline: auto;
-		width: 100%;
-	}
-	.has-toc {
-		grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
-	}
-	.has-toc .prose {
-		grid-column: 2;
-		grid-row: 1;
-	}
-	.toc {
-		grid-column: 1;
-		grid-row: 1;
-		align-self: start;
-		position: sticky;
-		top: 2rem;
-		max-width: 14rem;
-		font-size: 0.9rem;
-	}
-	.toc p {
-		color: var(--ink-soft);
-		margin-bottom: 0.6rem;
-	}
-	.toc ol {
-		display: grid;
-		gap: 0.45rem;
-		padding: 0 0 0 0.9rem;
-		border-left: 3px solid var(--paper);
-		list-style: none;
-	}
-	.toc a {
-		color: var(--ink-soft);
-		text-decoration: none;
-		line-height: 1.35;
-		display: block;
-	}
-	.toc a:hover {
-		color: var(--ink);
-	}
-	@media (max-width: 68rem) {
-		.has-toc {
-			grid-template-columns: minmax(0, 1fr);
-		}
-		.has-toc .prose {
-			grid-column: 1;
-			grid-row: 2;
-		}
-		.toc {
-			position: static;
-			max-width: var(--measure);
-			width: 100%;
-			margin-inline: auto;
-		}
-	}
-
-	.post-foot {
-		max-width: var(--measure);
-		margin-top: 3.5rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--rule);
-	}
-	.post-foot > p {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
-		color: var(--ink-soft);
-	}
-	.pager {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-		gap: 1rem;
-		margin-top: 2.5rem;
-	}
-	.pager-link {
-		display: grid;
-		gap: 0.4rem;
-		padding: 1rem 1.2rem;
-		background: var(--paper);
-		color: var(--print);
-		filter: brightness(var(--paper-dim));
-		text-decoration: none;
-		outline: 1.5px solid var(--print);
-		outline-offset: -0.4rem;
-		transition: translate 0.2s var(--ease);
-	}
-	.pager-link:hover {
-		translate: 0 -2px;
-	}
-	.pager-link .display {
-		font-size: 1.15rem;
-		line-height: 1.15;
-	}
-	.next {
-		text-align: right;
-	}
-</style>
+</Container>
