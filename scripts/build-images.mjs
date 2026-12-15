@@ -37,7 +37,8 @@ async function avatar(size) {
 
 await mkdir(OUT, { recursive: true })
 const results = await Promise.all([
-	// 2x the 4rem hero avatar; the 2.25rem header avatar reuses it.
+	// 2x the 6rem hero avatar, and 2x+ the 2.25rem header avatar.
+	avatar(192),
 	avatar(128),
 	photo('about-picture.jpg', 'gabriel.webp', 900),
 	photo('dores-cover.jpg', 'as-dores-cronicas.webp', 700, 80)

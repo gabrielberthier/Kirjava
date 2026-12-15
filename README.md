@@ -72,6 +72,10 @@ the 10 most recent stories.
   [`src/lib/components/ui/`](src/lib/components/ui)
 - The avatar, photos and social preview image are generated from `assets/`
   with `pnpm images`.
+- Comments come from Disqus (forum `gabrieu`, set in `src/lib/site.ts`). They
+  load only when a reader scrolls near them. Each post's thread is keyed by its
+  slug, so both languages share it. The site's domain must be listed under
+  Trusted Domains in the Disqus admin.
 
 ## Development
 

@@ -53,6 +53,54 @@
 	}
 }
 
+/* ---------- Banner ---------- */
+
+/* Translucent squares drifting up the banner, as on the old site. */
+.banner-squares span {
+	position: absolute;
+	bottom: -8rem;
+	background: rgb(255 255 255 / 0.16);
+	animation: banner-rise linear infinite;
+}
+@keyframes banner-rise {
+	from {
+		transform: translateY(0) rotate(0deg);
+		opacity: 1;
+		border-radius: 0.25rem;
+	}
+	to {
+		transform: translateY(-22rem) rotate(540deg);
+		opacity: 0;
+		border-radius: 50%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	/* Hold the squares still instead of letting them fade out. */
+	.banner-squares span {
+		animation: none !important;
+		bottom: 1rem;
+		opacity: 0.6;
+	}
+}
+
+/* ---------- Comments ---------- */
+
+/*
+ * Disqus reads these colours to pick its light or dark look and its link
+ * colour, and it cannot parse Tailwind's oklch() values: keep them in hex.
+ */
+#disqus_thread {
+	color: #27272a;
+	background-color: #ffffff;
+}
+[data-theme='dark'] #disqus_thread {
+	color: #e4e4e7;
+	background-color: #18181b;
+}
+#disqus_thread a {
+	color: #0ea5e9;
+}
+
 /* ---------- Long-form text (posts) ---------- */
 
 @layer components {

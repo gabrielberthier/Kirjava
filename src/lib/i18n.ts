@@ -69,6 +69,12 @@ const ptBR = {
 		writtenIn: 'Escrito em',
 		backLabel: 'Voltar para os escritos'
 	},
+	comments: {
+		title: 'Comentários',
+		via: 'Comentários pelo Disqus. Eles carregam quando você chega aqui.',
+		loading: 'Carregando comentários…',
+		noScript: 'Ative o JavaScript para ver e escrever comentários.'
+	},
 	projects: {
 		title: 'Projetos',
 		text: 'Coisas que construí em C#, PHP, Python, TypeScript e outras linguagens, umas por trabalho, outras por curiosidade.',
@@ -166,6 +172,12 @@ const enUS: Dictionary = {
 		next: 'Next',
 		writtenIn: 'Written in',
 		backLabel: 'Back to all writing'
+	},
+	comments: {
+		title: 'Comments',
+		via: 'Comments by Disqus. They load when you scroll down here.',
+		loading: 'Loading comments…',
+		noScript: 'Turn on JavaScript to read and write comments.'
 	},
 	projects: {
 		title: 'Projects',
