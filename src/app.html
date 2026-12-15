@@ -3,17 +3,27 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="color-scheme" content="light dark" />
-		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eff0eb" />
-		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121316" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="alternate" type="application/rss+xml" title="Kirjava" href="/rss.xml" />
 		<script>
-			// Apply a saved theme before first paint so there is no flash.
-			try {
-				const theme = localStorage.getItem('theme')
-				if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
-			} catch {}
+			// Resolve the theme before first paint so there is no flash: a saved
+			// choice wins, otherwise follow the system (and keep following it).
+			;(() => {
+				const root = document.documentElement
+				const media = matchMedia('(prefers-color-scheme: dark)')
+				const apply = () => {
+					let saved = null
+					try {
+						saved = localStorage.getItem('theme')
+					} catch {}
+					root.dataset.theme =
+						saved === 'light' || saved === 'dark' ? saved : media.matches ? 'dark' : 'light'
+				}
+				apply()
+				media.addEventListener('change', apply)
+			})()
 		</script>
 		%sveltekit.head%
 	</head>

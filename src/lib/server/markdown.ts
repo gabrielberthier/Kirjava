@@ -177,8 +177,8 @@ export async function renderMarkdown(markdown: string): Promise<Rendered> {
 			content: { type: 'text', value: '#' }
 		})
 		.use(rehypeShiki, {
-			themes: { light: 'vitesse-light', dark: 'vitesse-dark' },
-			defaultColor: false,
+			// Code blocks sit on a dark panel in both colour schemes, as in Spotlight.
+			theme: 'github-dark-default',
 			fallbackLanguage: 'text'
 		})
 		.use(rehypeStringify)

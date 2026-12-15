@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icon from './ui/Icon.svelte'
+
 	interface Props {
 		id: string
 		title: string
@@ -16,7 +18,9 @@
 	}
 </script>
 
-<div class="video">
+<div
+	class="relative aspect-video overflow-hidden rounded-2xl bg-black ring-1 ring-zinc-900/5 dark:ring-white/10"
+>
 	{#if playing}
 		<iframe
 			src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
@@ -24,61 +28,29 @@
 			allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
 			referrerpolicy="strict-origin-when-cross-origin"
 			allowfullscreen
+			class="block h-full w-full border-0"
 		></iframe>
 	{:else}
-		<a href={`https://www.youtube.com/watch?v=${id}`} onclick={play}>
-			<img src={thumbnail} alt="" width="1280" height="720" loading="lazy" />
-			<span class="play" aria-hidden="true"></span>
-			<span class="visually-hidden">{playLabel}: {title}</span>
+		<a
+			href={`https://www.youtube.com/watch?v=${id}`}
+			onclick={play}
+			class="group block h-full w-full"
+		>
+			<img
+				src={thumbnail}
+				alt=""
+				width="1280"
+				height="720"
+				loading="lazy"
+				class="h-full w-full object-cover transition group-hover:opacity-85"
+			/>
+			<span
+				class="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-1/2 items-center justify-center rounded-full bg-white/90 shadow-lg shadow-zinc-800/20 ring-1 ring-zinc-900/5 transition group-hover:scale-105"
+				aria-hidden="true"
+			>
+				<Icon name="play" class="ml-1 h-7 w-7 fill-zinc-800 stroke-zinc-800" />
+			</span>
+			<span class="sr-only">{playLabel}: {title}</span>
 		</a>
 	{/if}
 </div>
-
-<style>
-	.video {
-		position: relative;
-		aspect-ratio: 16 / 9;
-		background: #000;
-		border-radius: var(--radius);
-		overflow: hidden;
-	}
-	a,
-	iframe {
-		display: block;
-		width: 100%;
-		height: 100%;
-		border: 0;
-	}
-	img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: opacity 0.3s;
-	}
-	a:hover img {
-		opacity: 0.85;
-	}
-	.play {
-		position: absolute;
-		inset: 50% auto auto 50%;
-		width: 5rem;
-		height: 5rem;
-		translate: -50% -50%;
-		border-radius: 50%;
-		background: var(--print);
-		box-shadow: 0 0 0 5px var(--paper-canario);
-		transition: scale 0.2s var(--ease);
-	}
-	.play::after {
-		content: '';
-		position: absolute;
-		inset: 50% auto auto 54%;
-		translate: -50% -50%;
-		border-style: solid;
-		border-width: 0.9rem 0 0.9rem 1.5rem;
-		border-color: transparent transparent transparent var(--paper-canario);
-	}
-	a:hover .play {
-		scale: 1.08;
-	}
-</style>

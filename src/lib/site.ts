@@ -23,43 +23,180 @@ export const social = {
 
 export const githubUser = 'gabrielberthier'
 
-export const cv = {
-	href: '/docs/gabriel-berthier-cv-2022.pdf',
-	year: 2022
-}
+type Localized = { 'pt-BR': string; 'en-US': string }
 
 export interface Job {
 	company: string
-	logo: string
 	role: string
 	/** ISO year-month */
 	from: string
 	to?: string
+	summary: Localized
+	stack: string[]
 }
 
 /** Most recent first. */
 export const jobs: Job[] = [
-	{ company: 'DM', logo: '/img/logo-dm.webp', role: 'Backend Developer (Python)', from: '2022-10' },
+	{
+		company: 'AIQFOME',
+		role: 'Backend Developer',
+		from: '2025-08',
+		summary: {
+			'pt-BR': 'Projeto e mantenho microsserviços dos sistemas de delivery da empresa.',
+			'en-US': "Designing and maintaining microservices for the company's delivery systems."
+		},
+		stack: ['Python', 'Go', 'TypeScript', 'Node.js', 'GCP', 'MongoDB', 'Postgres', 'Kubernetes']
+	},
+	{
+		company: 'YDUQS',
+		role: 'Full Stack Developer',
+		from: '2024-02',
+		to: '2025-08',
+		summary: {
+			'pt-BR': 'Projetei e mantive microsserviços para serviços B2B e educacionais.',
+			'en-US': 'Designed and maintained microservices for B2B and educational services.'
+		},
+		stack: ['Python', 'TypeScript', 'Nest.js', 'React', 'AWS Lambda', 'MongoDB', 'Terraform']
+	},
+	{
+		company: 'DMCard',
+		role: 'Python Backend Developer',
+		from: '2022-10',
+		to: '2024-02',
+		summary: {
+			'pt-BR':
+				'Desenvolvi e otimizei microsserviços bancários, melhorando tempo de resposta e confiabilidade.',
+			'en-US': 'Built and optimized banking microservices, improving response time and reliability.'
+		},
+		stack: ['Python', 'Starlette', 'AWS Lambda', 'MongoDB', 'Kubernetes']
+	},
 	{
 		company: 'IBM',
-		logo: '/img/logo-ibm.webp',
-		role: 'Backend Software Engineer (Python)',
+		role: 'Backend Engineer',
 		from: '2022-01',
-		to: '2022-09'
+		to: '2022-10',
+		summary: {
+			'pt-BR': 'Construí e mantive software bancário para um dos maiores clientes da empresa.',
+			'en-US': "Built and maintained banking software for one of the company's largest clients."
+		},
+		stack: ['Python', 'FastAPI', 'AWS Lambda', 'DynamoDB', 'PostgreSQL', 'Terraform']
 	},
 	{
 		company: 'Zappts',
-		logo: '/img/logo-zappts.webp',
-		role: 'Junior Backend Developer (Python)',
+		role: 'Junior Python Backend Developer',
 		from: '2021-06',
-		to: '2022-01'
+		to: '2022-01',
+		summary: {
+			'pt-BR': 'APIs REST e microsserviços para os aplicativos da franquia Popeyes Brasil.',
+			'en-US': "REST APIs and microservices for Popeyes Brazil's franchise apps."
+		},
+		stack: ['Python', 'FastAPI', 'AWS Lambda', 'CloudFormation', 'GCP']
 	},
 	{
-		company: 'DPE',
-		logo: '/img/logo-dpe.webp',
-		role: 'Full-stack JS/TS intern',
-		from: '2020-03',
-		to: '2021-03'
+		company: 'DPE-MA',
+		role: 'Backend Developer Intern',
+		from: '2020-05',
+		to: '2021-03',
+		summary: {
+			'pt-BR': 'Sistema de gestão dos cursos de estagiários da instituição.',
+			'en-US': "Software to manage the organization's intern courses."
+		},
+		stack: ['Laravel', 'SlimPHP', 'Node.js', 'Express', 'Vue.js']
+	}
+]
+
+export const skills: { area: Localized; items: string[] }[] = [
+	{
+		area: { 'pt-BR': 'Linguagens', 'en-US': 'Languages' },
+		items: ['Python', 'TypeScript', 'JavaScript', 'Go', 'Java', 'C#', 'PHP']
+	},
+	{
+		area: { 'pt-BR': 'Backend', 'en-US': 'Backend' },
+		items: ['Node.js', 'Nest.js', 'FastAPI', 'Starlette', 'Express', 'Fastify', 'Laravel']
+	},
+	{ area: { 'pt-BR': 'Frontend', 'en-US': 'Frontend' }, items: ['React', 'Vue.js'] },
+	{
+		area: { 'pt-BR': 'Cloud e DevOps', 'en-US': 'Cloud & DevOps' },
+		items: ['AWS (Lambda, S3, EC2, EKS)', 'GCP', 'Docker', 'Kubernetes', 'Terraform', 'CI/CD']
+	},
+	{
+		area: { 'pt-BR': 'Bancos de dados', 'en-US': 'Databases' },
+		items: ['MongoDB', 'PostgreSQL', 'MySQL', 'DynamoDB', 'Cloud Spanner']
+	},
+	{
+		area: { 'pt-BR': 'Testes e mensageria', 'en-US': 'Testing & messaging' },
+		items: ['Jest', 'Pytest', 'Cucumber.js', 'SQLAlchemy', 'RabbitMQ', 'SQS']
+	}
+]
+
+export const education: { degree: Localized; school: string; from: number; to?: number }[] = [
+	{
+		degree: {
+			'pt-BR': 'Mestrado em Computação Aplicada',
+			'en-US': "Master's in Applied Computing"
+		},
+		school: 'IFMA',
+		from: 2026
+	},
+	{
+		degree: {
+			'pt-BR': 'Bacharelado em Sistemas de Informação',
+			'en-US': 'BSc in Information Systems'
+		},
+		school: 'IFMA',
+		from: 2017,
+		to: 2022
+	},
+	{
+		degree: { 'pt-BR': 'Técnico em Informática', 'en-US': 'Technical degree in Informatics' },
+		school: 'IFMA',
+		from: 2014,
+		to: 2016
+	}
+]
+
+export const certifications = [
+	'AWS Certified Cloud Practitioner',
+	'ISO/IEC 27001 Information Security Foundation (EXIN)',
+	'ITIL Foundation v3 (PeopleCert)'
+]
+
+export const spokenLanguages: { language: Localized; level: Localized }[] = [
+	{
+		language: { 'pt-BR': 'Português', 'en-US': 'Portuguese' },
+		level: { 'pt-BR': 'nativo', 'en-US': 'native' }
+	},
+	{
+		language: { 'pt-BR': 'Inglês', 'en-US': 'English' },
+		level: { 'pt-BR': 'avançado (C2)', 'en-US': 'advanced (C2)' }
+	},
+	{
+		language: { 'pt-BR': 'Espanhol', 'en-US': 'Spanish' },
+		level: { 'pt-BR': 'intermediário (B2)', 'en-US': 'intermediate (B2)' }
+	}
+]
+
+export const research: { name: string; description: Localized }[] = [
+	{
+		name: 'Realidade Aumentada para Museus',
+		description: {
+			'pt-BR': 'Aplicações de RA para enriquecer a visita a museus (meu TCC).',
+			'en-US': 'AR applications that enrich museum visits (my undergraduate thesis).'
+		}
+	},
+	{
+		name: 'Tourism Route Generator · ISEP, Portugal',
+		description: {
+			'pt-BR': 'App mobile que gera roteiros turísticos personalizados.',
+			'en-US': 'A mobile app that generates personalized tourism routes.'
+		}
+	},
+	{
+		name: 'LAPASSION · Erasmus+',
+		description: {
+			'pt-BR': 'Projetos voltados à inovação na América Latina.',
+			'en-US': 'Innovation-focused projects in Latin America.'
+		}
 	}
 ]
 
@@ -67,7 +204,7 @@ export interface Project {
 	name: string
 	href: string
 	stack: string
-	description: { 'pt-BR': string; 'en-US': string }
+	description: Localized
 }
 
 export const projects: Project[] = [

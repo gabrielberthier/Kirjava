@@ -1,6 +1,7 @@
 <script lang="ts">
-	import Clothesline from '#lib/components/Clothesline.svelte'
+	import PostCard from '#lib/components/PostCard.svelte'
 	import Seo from '#lib/components/Seo.svelte'
+	import PageIntro from '#lib/components/ui/PageIntro.svelte'
 	import { t } from '#lib/i18n.ts'
 	import type { PageProps } from './$types'
 
@@ -10,15 +11,16 @@
 
 <Seo lang={data.lang} title={copy.writing.title} description={copy.writing.text} />
 
-<div class="wrap">
-	<header class="page-head">
-		<h1>{copy.writing.title}</h1>
-		<p>{copy.writing.text}</p>
-	</header>
-
+<PageIntro title={copy.writing.title} intro={copy.writing.text}>
 	{#if data.posts.length}
-		<Clothesline posts={data.posts} lang={data.lang} level={2} />
+		<div class="md:border-l md:border-zinc-100 md:pl-6 md:dark:border-zinc-700/40">
+			<div class="flex max-w-3xl flex-col space-y-16">
+				{#each data.posts as post (post.slug)}
+					<PostCard {post} lang={data.lang} dateColumn />
+				{/each}
+			</div>
+		</div>
 	{:else}
-		<p>{copy.writing.empty}</p>
+		<p class="text-base text-zinc-600 dark:text-zinc-400">{copy.writing.empty}</p>
 	{/if}
-</div>
+</PageIntro>

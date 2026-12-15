@@ -1,6 +1,10 @@
 <script lang="ts">
 	import Seo from '#lib/components/Seo.svelte'
 	import VideoFacade from '#lib/components/VideoFacade.svelte'
+	import Card from '#lib/components/ui/Card.svelte'
+	import Eyebrow from '#lib/components/ui/Eyebrow.svelte'
+	import PageIntro from '#lib/components/ui/PageIntro.svelte'
+	import Section from '#lib/components/ui/Section.svelte'
 	import { formatDate, t } from '#lib/i18n.ts'
 	import { talks } from '#lib/site.ts'
 	import type { PageProps } from './$types'
@@ -11,45 +15,34 @@
 
 <Seo lang={data.lang} title={copy.speaking.title} description={copy.speaking.text} />
 
-<div class="wrap">
-	<header class="page-head">
-		<h1>{copy.speaking.title}</h1>
-		<p>{copy.speaking.text}</p>
-	</header>
-
-	<ul class="talks">
-		{#each talks as talk (talk.youtubeId)}
-			<li>
-				<VideoFacade
-					id={talk.youtubeId}
-					title={talk.title}
-					thumbnail={talk.thumbnail}
-					playLabel={copy.speaking.play}
-				/>
-				<p class="mono event">
-					{talk.event} · <time datetime={talk.date}>{formatDate(talk.date, data.lang)}</time>
-				</p>
-				<h2 class="display" lang="pt-BR">{talk.title}</h2>
-			</li>
-		{/each}
-	</ul>
-</div>
-
-<style>
-	.talks {
-		display: grid;
-		gap: 3rem;
-		max-width: 52rem;
-		padding: 0;
-		list-style: none;
-	}
-	.event {
-		margin-top: 1.1rem;
-		color: var(--ink-soft);
-	}
-	h2 {
-		margin-top: 0.4rem;
-		font-size: var(--step-2);
-		line-height: 1.15;
-	}
-</style>
+<PageIntro title={copy.speaking.title} intro={copy.speaking.text}>
+	<div class="space-y-20">
+		<Section id="talks" title={copy.speaking.section}>
+			<ul class="space-y-16">
+				{#each talks as talk (talk.youtubeId)}
+					<Card
+						as="li"
+						titleTag="h3"
+						title={talk.title}
+						lang={data.lang === 'pt-BR' ? undefined : 'pt-BR'}
+					>
+						{#snippet eyebrow()}
+							<Eyebrow decorate>
+								{talk.event} ·
+								<time datetime={talk.date} class="ml-1">{formatDate(talk.date, data.lang)}</time>
+							</Eyebrow>
+						{/snippet}
+						<div class="relative z-10 mt-4 w-full">
+							<VideoFacade
+								id={talk.youtubeId}
+								title={talk.title}
+								thumbnail={talk.thumbnail}
+								playLabel={copy.speaking.play}
+							/>
+						</div>
+					</Card>
+				{/each}
+			</ul>
+		</Section>
+	</div>
+</PageIntro>

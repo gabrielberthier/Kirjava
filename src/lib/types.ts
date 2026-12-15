@@ -1,5 +1,4 @@
 import type { Locale } from './i18n.ts'
-import type { Paper } from './paper.ts'
 
 export interface PostSummary {
 	slug: string
@@ -11,7 +10,6 @@ export interface PostSummary {
 	tags: string[]
 	lang: Locale
 	source?: string
-	paper: Paper
 	minutes: number
 }
 

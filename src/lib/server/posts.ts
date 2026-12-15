@@ -2,7 +2,6 @@ import { dev } from '$app/env'
 import { parse as parseYaml } from 'yaml'
 import { z } from 'zod'
 import { locales } from '#lib/i18n.ts'
-import { paperAt, papers, type Paper } from '#lib/paper.ts'
 import type { PostSummary } from '#lib/types.ts'
 import { countWords, renderMarkdown, type Rendered } from './markdown.ts'
 
@@ -25,8 +24,7 @@ const frontmatterSchema = z.object({
 	tags: z.array(z.string()).default([]),
 	lang: z.enum(locales).default('pt-BR'),
 	draft: z.boolean().default(false),
-	source: z.url({ protocol: /^https$/ }).optional(),
-	paper: z.enum(papers).optional()
+	source: z.url({ protocol: /^https$/ }).optional()
 })
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -35,8 +33,6 @@ const WORDS_PER_MINUTE = 220
 interface Entry {
 	summary: PostSummary
 	body: string
-	/** Paper chosen in frontmatter, if any. */
-	paper?: Paper
 }
 
 function split(raw: string, path: string): { data: unknown; body: string } {
@@ -62,7 +58,6 @@ function load(): Entry[] {
 
 		entries.push({
 			body,
-			paper: meta.paper,
 			summary: {
 				slug,
 				title: meta.title,
@@ -72,32 +67,13 @@ function load(): Entry[] {
 				tags: meta.tags,
 				lang: meta.lang,
 				source: meta.source,
-				paper: meta.paper ?? 'rosa',
 				minutes: Math.max(1, Math.round(countWords(body) / WORDS_PER_MINUTE))
 			}
 		})
 	}
 
-	// Oldest first, so each post's paper depends only on the posts before it.
-	entries.sort((a, b) => a.summary.date.localeCompare(b.summary.date))
-	entries.forEach((entry, i) => {
-		entry.summary.paper = entry.paper ?? paperAt(i)
-	})
-	return entries.reverse()
-}
-
-function plain(text: string): string {
-	return text
-		.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
-		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-		.replace(/[*_`#>\\]/g, '')
-		.replace(/\s+/g, ' ')
-		.trim()
-}
-
-function startsWithDescription(body: string, description: string): boolean {
-	const probe = plain(description).replace(/…$/, '').slice(0, 60)
-	return probe.length > 20 && plain(body).slice(0, 400).includes(probe)
+	// Newest first.
+	return entries.sort((a, b) => b.summary.date.localeCompare(a.summary.date))
 }
 
 const entries = load()
@@ -110,8 +86,6 @@ export function getPosts(): PostSummary[] {
 
 export interface FullPost extends Rendered {
 	post: PostSummary
-	/** The description is just the opening of the text, so don't repeat it above the body. */
-	descriptionIsOpening: boolean
 	newer?: PostSummary
 	older?: PostSummary
 }
@@ -130,7 +104,6 @@ export async function getPost(slug: string): Promise<FullPost | undefined> {
 	return {
 		...(await html),
 		post: entry.summary,
-		descriptionIsOpening: startsWithDescription(entry.body, entry.summary.description),
 		newer: entries[index - 1]?.summary,
 		older: entries[index + 1]?.summary
 	}
