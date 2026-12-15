@@ -66,19 +66,6 @@ async function photo(input, out, width, quality = 76) {
 	return `${out} ${info.width}x${info.height}`
 }
 
-async function logo(input, out) {
-	const info = await sharp(join(SRC, input))
-		.resize({
-			width: 96,
-			height: 96,
-			fit: 'contain',
-			background: { r: 255, g: 255, b: 255, alpha: 0 }
-		})
-		.webp({ quality: 85 })
-		.toFile(join(OUT, out))
-	return `${out} ${info.width}x${info.height}`
-}
-
 await mkdir(OUT, { recursive: true })
 const results = await Promise.all([
 	woodcut({
@@ -90,11 +77,7 @@ const results = await Promise.all([
 		out: 'woodcut-portrait.png'
 	}),
 	photo('about-picture.jpg', 'gabriel.webp', 900),
-	photo('dores-cover.jpg', 'as-dores-cronicas.webp', 700, 80),
-	logo('worked-imgs/dm.png', 'logo-dm.webp'),
-	logo('worked-imgs/ibm.png', 'logo-ibm.webp'),
-	logo('worked-imgs/zappts.png', 'logo-zappts.webp'),
-	logo('worked-imgs/dpe.png', 'logo-dpe.webp')
+	photo('dores-cover.jpg', 'as-dores-cronicas.webp', 700, 80)
 ])
 console.log(results.join('\n'))
 

@@ -41,9 +41,9 @@ const ptBR = {
 	},
 	home: {
 		title: 'Gabriel Berthier',
-		role: 'Desenvolvedor de software sênior, músico wannabe, escritor e pai da Maria Julia.',
+		role: 'Desenvolvedor full stack, músico wannabe, escritor e pai da Maria Julia.',
 		intro:
-			'Um dev vivendo em São Luís (MA), Brazilzilzil. Acadêmico de Tecnologia da Informação, entusiasta de open source, escrevo ora ou outra sobre coisas de que gosto.',
+			'Um dev vivendo em São Luís (MA), Brazilzilzil. Construo microsserviços em Python, Node.js e Go na nuvem, faço mestrado em Computação Aplicada no IFMA e escrevo ora ou outra sobre coisas de que gosto.',
 		readWriting: 'Ler os escritos',
 		aboutMe: 'Sobre mim',
 		lineTitle: 'Na corda',
@@ -53,7 +53,7 @@ const ptBR = {
 		githubTitle: 'Mexendo no GitHub',
 		githubEmpty: 'Não consegui buscar os repositórios agora.',
 		githubAll: 'Todos os repositórios',
-		cv: 'Baixar currículo',
+		fullProfile: 'Ver perfil completo',
 		now: 'hoje'
 	},
 	writing: {
@@ -94,11 +94,19 @@ const ptBR = {
 			'Sou Gabriel Berthier: engenheiro de software, músico entusiasta, escritor, artesão da web e pai de menina.',
 		paragraphs: [
 			'Curioso desde criança, sempre gostei de entender um pouco de tudo. De desmontar e remontar peças de computador e eletrônicos a escrever músicas que ninguém ouviria, a criatividade crescente me fez buscar algumas das minhas principais paixões atuais: escrever, compor, desenhar arquiteturas de software e desenvolver. Dediquei boa parte da vida à computação, com alguns grandes momentos na carreira, como a participação no Projeto Erasmus+, meus primeiros empregos e o desenvolvimento de aplicações de Realidade Aumentada (uma delas, inclusive, foi o meu TCC).',
-			'Como desenvolvedor, passei por empresas como Zappts, IBM e DM, que sempre me acolheram muito bem e onde deixei objetivos cumpridos e novos companheiros. Afinal, talvez o One Piece sejam os amigos que fazemos pelo caminho. Nesses lugares conheci e me aprofundei em cloud e automação, virei um (excelente) desenvolvedor Python e, vez ou outra, me via dando palpites na arquitetura dos projetos, o que me levou a novos objetivos, alguns concluídos, outros ainda por concluir, como ser AWS Solutions Architect.',
+			'Como desenvolvedor, passei por Zappts, IBM, DMCard e YDUQS, e hoje estou na AIQFOME. São lugares que sempre me acolheram muito bem e onde deixei objetivos cumpridos e novos companheiros. Afinal, talvez o One Piece sejam os amigos que fazemos pelo caminho. Nesses lugares conheci e me aprofundei em cloud e automação, virei um (excelente) desenvolvedor Python e, vez ou outra, me via dando palpites na arquitetura dos projetos, o que me levou a novos objetivos, alguns concluídos, outros ainda por concluir, como ser AWS Solutions Architect.',
 			'Embora seja bacharel em Sistemas de Informação, sempre sonhei em ser autor das minhas próprias obras e transmitir pensamentos, por vezes tão abstratos, em texto. Cresci cercado de livros e de autores que ainda guardo com carinho, como Florbela Espanca, Fernando Pessoa, Paulo Leminski e Gonçalves Dias, que me influenciaram da escrita à própria maneira de enxergar o mundo.',
 			'Pessoalmente, levo a vida com um laptop, objetivos longos e a filha mais linda que eu poderia sonhar.'
 		],
 		elsewhere: 'Em outros lugares',
+		profile: 'Perfil profissional',
+		experience: 'Experiência',
+		skills: 'Ferramentas',
+		education: 'Formação',
+		certifications: 'Certificações',
+		languages: 'Idiomas',
+		research: 'Pesquisa e projetos acadêmicos',
+		since: 'desde',
 		photoAlt: 'Gabriel Berthier, de óculos redondos, sorrindo de canto.'
 	},
 	notFound: {
@@ -132,9 +140,9 @@ const enUS: Dictionary = {
 	},
 	home: {
 		title: 'Gabriel Berthier',
-		role: "Senior software developer, wannabe musician, writer and Maria Julia's father.",
+		role: "Full stack developer, wannabe musician, writer and Maria Julia's father.",
 		intro:
-			'A software engineer based in São Luís, Brazil. Information Technology academic, open-source enthusiast, I write now and then about things I like, mostly in Portuguese.',
+			"A developer based in São Luís, Brazil. I build microservices in Python, Node.js and Go on the cloud, I'm working on a master's in Applied Computing at IFMA, and I write now and then about things I like, mostly in Portuguese.",
 		readWriting: 'Read the writing',
 		aboutMe: 'About me',
 		lineTitle: 'On the line',
@@ -144,7 +152,7 @@ const enUS: Dictionary = {
 		githubTitle: 'Tinkering on GitHub',
 		githubEmpty: "Couldn't load the repositories right now.",
 		githubAll: 'All repositories',
-		cv: 'Download CV',
+		fullProfile: 'See full profile',
 		now: 'now'
 	},
 	writing: {
@@ -185,11 +193,19 @@ const enUS: Dictionary = {
 			"I'm Gabriel Berthier: software engineer, music enthusiast, writer, web artisan and a girl's dad.",
 		paragraphs: [
 			'Curious since I was a child, I always liked to understand a little of everything. From taking computers and electronics apart and putting them back together to writing songs nobody would hear, that growing creativity led me to the passions I have today: writing, composing, designing software architectures and building. I have dedicated a good part of my life to computing, with some great moments along the way, such as taking part in the Erasmus+ programme, my first jobs and building Augmented Reality applications (one of them was my undergraduate thesis).',
-			'As a developer I have worked at Zappts, IBM and DM, which always welcomed me and where I left goals met and new friends. There I went deep into cloud and automation, became an (excellent) Python developer and every now and then found myself weighing in on architecture, which set me new goals, some done and some still ahead, like becoming an AWS Solutions Architect.',
+			'As a developer I have worked at Zappts, IBM, DMCard and YDUQS, and I am now at AIQFOME. They always welcomed me, and I left each with goals met and new friends. There I went deep into cloud and automation, became an (excellent) Python developer and every now and then found myself weighing in on architecture, which set me new goals, some done and some still ahead, like becoming an AWS Solutions Architect.',
 			'Although my degree is in Information Systems, I always dreamed of authoring my own work and putting thoughts, sometimes very abstract ones, into words. I grew up surrounded by books and by authors I still hold dear, like Florbela Espanca, Fernando Pessoa, Paulo Leminski and Gonçalves Dias, who shaped both how I write and how I see the world.',
 			'Personally, I go through life with a laptop, long goals and the most beautiful daughter I could ever dream of.'
 		],
 		elsewhere: 'Elsewhere',
+		profile: 'Professional profile',
+		experience: 'Experience',
+		skills: 'Tools',
+		education: 'Education',
+		certifications: 'Certifications',
+		languages: 'Languages',
+		research: 'Research and academic projects',
+		since: 'since',
 		photoAlt: 'Gabriel Berthier in round glasses, with a half smile.'
 	},
 	notFound: {

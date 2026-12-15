@@ -2,7 +2,7 @@ import { building } from '$app/env'
 import type { Handle } from '@sveltejs/kit/hooks'
 import { defaultLocale, isLocale, locales, negotiateLocale } from '#lib/i18n.ts'
 
-const UNLOCALIZED = /^\/(?:_app|media|img|docs|rss\.xml|sitemap\.xml|robots\.txt|favicon)/
+const UNLOCALIZED = /^\/(?:_app|media|img|rss\.xml|sitemap\.xml|robots\.txt|favicon)/
 
 function redirect(location: string, status = 308) {
 	return new Response(null, { status, headers: { location } })

@@ -1,8 +1,9 @@
 <script lang="ts">
 	import Clothesline from '#lib/components/Clothesline.svelte'
+	import CompanyStamp from '#lib/components/CompanyStamp.svelte'
 	import Seo from '#lib/components/Seo.svelte'
 	import { formatMonth, t } from '#lib/i18n.ts'
-	import { cv, jobs, site, social } from '#lib/site.ts'
+	import { jobs, site, social } from '#lib/site.ts'
 	import type { PageProps } from './$types'
 
 	let { data }: PageProps = $props()
@@ -54,9 +55,9 @@
 	<div aria-labelledby="path-title">
 		<h2 id="path-title" class="minor">{copy.home.pathTitle}</h2>
 		<ol class="jobs">
-			{#each jobs as job (job.company + job.from)}
+			{#each jobs as job, i (job.company + job.from)}
 				<li>
-					<img src={job.logo} alt="" width="40" height="40" loading="lazy" />
+					<CompanyStamp name={job.company} index={i} />
 					<div>
 						<p class="company">{job.company}</p>
 						<p class="role-name">{job.role}</p>
@@ -70,7 +71,7 @@
 				</li>
 			{/each}
 		</ol>
-		<a class="text-link" href={cv.href} download>{copy.home.cv} ({cv.year}, PDF) ↓</a>
+		<a class="text-link" href={`/${data.lang}/about#profile`}>{copy.home.fullProfile} →</a>
 	</div>
 
 	<div aria-labelledby="gh-title">
@@ -237,15 +238,6 @@
 		grid-template-columns: 2.5rem 1fr auto;
 		align-items: center;
 		gap: 0.9rem;
-	}
-	.jobs img {
-		width: 2.5rem;
-		height: 2.5rem;
-		padding: 0.3rem;
-		border-radius: 50%;
-		background: #fff;
-		border: 1px solid var(--rule);
-		object-fit: contain;
 	}
 	.company {
 		font-weight: 650;
