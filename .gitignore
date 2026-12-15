@@ -1,7 +1,8 @@
 .DS_Store
 node_modules
-.svelte-kit
-.vercel
+/.svelte-kit
+/.vercel
 /build
-/public
 .env
+.env.*
+!.env.example
