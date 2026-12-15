@@ -3,6 +3,7 @@
 	import Container from '#lib/components/ui/Container.svelte'
 	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte'
 	import Section from '#lib/components/ui/Section.svelte'
+	import { companyHue } from '#lib/hues.ts'
 	import { formatMonth, t } from '#lib/i18n.ts'
 	import {
 		certifications,
@@ -107,9 +108,19 @@
 		<div class="mt-16 space-y-20 sm:mt-20">
 			<Section id="experience" title={copy.about.experience}>
 				<ol class="space-y-12">
-					{#each jobs as job (job.company + job.from)}
+					{#each jobs as job, i (job.company + job.from)}
 						<li class="flex flex-col">
-							<h3 class="text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100">
+							<h3
+								class="flex flex-wrap items-center gap-x-2 text-base font-semibold tracking-tight text-zinc-800 dark:text-zinc-100"
+							>
+								<span
+									class="flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold {companyHue(
+										i
+									)}"
+									aria-hidden="true"
+								>
+									{job.company.charAt(0)}
+								</span>
 								{job.company}
 								<span class="font-normal text-zinc-500 dark:text-zinc-400">· {job.role}</span>
 							</h3>
@@ -117,7 +128,8 @@
 								class="relative order-first mb-3 flex items-center pl-3.5 text-sm text-zinc-400 dark:text-zinc-500"
 							>
 								<span class="absolute inset-y-0 left-0 flex items-center" aria-hidden="true">
-									<span class="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500"></span>
+									<span class="h-4 w-0.5 rounded-full bg-accent-500/70 dark:bg-accent-400/70"
+									></span>
 								</span>
 								<time datetime={job.from}>{formatMonth(job.from, data.lang)}</time>
 								<span class="mx-1.5" aria-hidden="true">—</span>
@@ -129,7 +141,7 @@
 							<ul class="mt-3 flex flex-wrap gap-1.5" aria-label="Stack">
 								{#each job.stack as tool (tool)}
 									<li
-										class="rounded-full bg-zinc-100 px-2.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+										class="rounded-full bg-accent-50 px-2.5 text-xs font-medium text-sky-700 ring-1 ring-sky-600/10 dark:bg-accent-400/10 dark:text-sky-300 dark:ring-sky-400/20"
 									>
 										{tool}
 									</li>

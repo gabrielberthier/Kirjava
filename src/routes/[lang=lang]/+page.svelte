@@ -4,6 +4,7 @@
 	import Button from '#lib/components/ui/Button.svelte'
 	import Container from '#lib/components/ui/Container.svelte'
 	import Icon, { type IconName } from '#lib/components/ui/Icon.svelte'
+	import { companyHue, languageColour } from '#lib/hues.ts'
 	import { t } from '#lib/i18n.ts'
 	import { jobs, site, social } from '#lib/site.ts'
 	import type { PageProps } from './$types'
@@ -26,15 +27,15 @@
 
 <Seo lang={data.lang} description={`${copy.home.role} ${copy.home.intro}`} />
 
-<Container class="mt-9">
+<Container class="mt-24">
 	<div class="max-w-2xl">
 		<img
-			src="/img/avatar-128.webp"
+			src="/img/avatar-192.webp"
 			alt={site.author}
-			width="64"
-			height="64"
+			width="96"
+			height="96"
 			fetchpriority="high"
-			class="h-16 w-16 rounded-full bg-zinc-100 object-cover shadow-lg ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:bg-zinc-800 dark:ring-white/10"
+			class="h-24 w-24 rounded-full bg-zinc-100 object-cover shadow-xl ring-4 shadow-sky-900/20 ring-white dark:bg-zinc-800 dark:ring-zinc-900"
 		/>
 		<h1 class="mt-8 text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
 			{copy.home.role}
@@ -89,12 +90,15 @@
 					<span class="ml-3">{copy.home.pathTitle}</span>
 				</h2>
 				<ol class="mt-6 space-y-4">
-					{#each jobs as job (job.company + job.from)}
+					{#each jobs as job, i (job.company + job.from)}
 						<li class="flex gap-4">
-							<div class={ring} aria-hidden="true">
-								<span class="text-sm font-semibold text-zinc-500 dark:text-zinc-400">
-									{job.company.charAt(0)}
-								</span>
+							<div
+								class="mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full text-sm font-bold ring-1 ring-zinc-900/5 dark:ring-0 {companyHue(
+									i
+								)}"
+								aria-hidden="true"
+							>
+								{job.company.charAt(0)}
 							</div>
 							<dl class="flex flex-auto flex-wrap gap-x-2">
 								<dt class="sr-only">{data.lang === 'pt-BR' ? 'Empresa' : 'Company'}</dt>
@@ -153,7 +157,14 @@
 										</a>
 									</dd>
 									<dt class="sr-only">{data.lang === 'pt-BR' ? 'Linguagem' : 'Language'}</dt>
-									<dd class="text-xs text-zinc-500 dark:text-zinc-400">{repo.language ?? '—'}</dd>
+									<dd class="flex items-center gap-1.5 text-xs text-zinc-500 dark:text-zinc-400">
+										<span
+											class="h-2 w-2 rounded-full"
+											style:background-color={languageColour(repo.language)}
+											aria-hidden="true"
+										></span>
+										{repo.language ?? '—'}
+									</dd>
 									<dt class="sr-only">{data.lang === 'pt-BR' ? 'Último push' : 'Last push'}</dt>
 									<dd class="ml-auto text-xs text-zinc-400 dark:text-zinc-500">
 										<time datetime={repo.pushedAt}>{new Date(repo.pushedAt).getUTCFullYear()}</time>

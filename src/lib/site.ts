@@ -23,6 +23,9 @@ export const social = {
 
 export const githubUser = 'gabrielberthier'
 
+/** Disqus forum for post comments, the same one the old site used. */
+export const disqusShortname = 'gabrieu'
+
 type Localized = { 'pt-BR': string; 'en-US': string }
 
 export interface Job {

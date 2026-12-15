@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Comments from '#lib/components/Comments.svelte'
 	import Seo from '#lib/components/Seo.svelte'
 	import Card from '#lib/components/ui/Card.svelte'
 	import Container from '#lib/components/ui/Container.svelte'
@@ -51,7 +52,7 @@
 						lang={data.lang}
 						class="order-first flex flex-wrap items-center gap-x-3 text-base text-zinc-400 dark:text-zinc-500"
 					>
-						<span class="h-4 w-0.5 rounded-full bg-zinc-200 dark:bg-zinc-500" aria-hidden="true"
+						<span class="h-4 w-0.5 rounded-full bg-accent-500/70 dark:bg-accent-400/70" aria-hidden="true"
 						></span>
 						<time datetime={post.date}>{formatDate(post.date, data.lang)}</time>
 						<span aria-hidden="true">·</span>
@@ -65,7 +66,7 @@
 						<ul class="mt-6 flex flex-wrap gap-2" aria-label="Tags">
 							{#each post.tags as tag (tag)}
 								<li
-									class="rounded-full bg-zinc-100 px-2.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+									class="rounded-full bg-accent-50 px-2.5 text-xs font-medium text-sky-700 ring-1 ring-sky-600/10 dark:bg-accent-400/10 dark:text-sky-300 dark:ring-sky-400/20"
 								>
 									{tag}
 								</li>
@@ -138,7 +139,11 @@
 						</a>
 					</li>
 				</ul>
+			</footer>
 
+			<Comments slug={post.slug} title={post.title} lang={data.lang} />
+
+			<div lang={data.lang}>
 				{#if data.newer || data.older}
 					<nav
 						aria-label={`${copy.post.previous} / ${copy.post.next}`}
@@ -173,7 +178,7 @@
 						{/if}
 					</nav>
 				{/if}
-			</footer>
+			</div>
 		</div>
 	</div>
 </Container>

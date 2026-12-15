@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte'
+	import { page } from '$app/state'
 	import type { Locale } from '#lib/i18n.ts'
+	import Banner from './Banner.svelte'
 	import SiteFooter from './SiteFooter.svelte'
 	import SiteHeader from './SiteHeader.svelte'
 
@@ -18,8 +20,9 @@
 	</div>
 </div>
 <div class="relative flex w-full flex-col">
+	<Banner tall={page.url.pathname === `/${lang}`} />
 	<SiteHeader {lang} />
-	<main id="main" tabindex="-1" class="flex-auto focus:outline-none">
+	<main id="main" tabindex="-1" class="relative flex-auto focus:outline-none">
 		{@render children()}
 	</main>
 	<SiteFooter {lang} />
