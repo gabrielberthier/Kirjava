@@ -1,42 +1,93 @@
-# SvelteKit blog template 
+# Kirjava
 
-This blog template is a fork of [mattjennings's](https://github.com/mattjennings/sveltekit-blog-template), however it includes a repagination made for myself and aims at using typescript as its default scripting language. Also, it provides both cloud and local loading systems for posts, so you can get to choose either by specifying PUBLIC_USE_LOCAL key into your .env file. In case you choose to use local files, they should be stored within `./posts/` folder using Markdown syntax. On the other hand, ignoring PUBLIC_USE_LOCAL key will lead to use GhostCMS as your default posts manager, which will require you to use a default BACKEND_URL and your personal access key. Both can be achieved easily with GhostCMS integration, but you can check it out [here](https://ghost.org/docs/content-api/) how it is done and, once you get that piece of information, include it in your .env (please, gitignore this file once you clone this project). 
+Gabriel Berthier's site and writing. _Kirjava_ is Finnish for "many-coloured";
+posts are shown as cordel pamphlets, each printed on its own paper stock and
+hung on a string.
 
+Built with SvelteKit 3, Svelte 5 and Vite 8. Every page is prerendered at
+build time; there is no CMS, database or server to keep running.
+
+## Writing a post
+
+Posts are flat Markdown files in [`posts/`](posts). The filename is the URL:
+`posts/my-new-post.md` is published at `/pt-BR/posts/my-new-post`.
+
+````md
+---
+title: Result Types
+description: One or two sentences, shown on the pamphlet and in search results.
+date: 2026-01-15
+updated: 2026-01-20 # optional
+tags: [typescript, functional-programming]
+lang: pt-BR # pt-BR (default) or en-US: the language the post is written in
+draft: true # optional: visible in `pnpm dev`, left out of the build
+paper: lilas # optional: canario, rosa, ceu, capim, laranja or lilas
+source: https://… # optional: where else it was published
+---
+
+Text in **Markdown**, with GitHub-flavoured tables and fenced code blocks:
+
+    ```ts
+    const ok = true
+    ```
+````
+
+Put images in `static/media/<slug>/` and link them as `/media/<slug>/name.webp`.
+Write a caption with the image title: `![alt text](/media/x/01.webp "Caption")`.
+
+The frontmatter is validated on every build, so a typo stops the build and
+says which file and which field are wrong.
+
+### Is this safe?
+
+Yes. Posts are data, not code:
+
+- Markdown is turned into HTML at build time by a fixed pipeline
+  ([`src/lib/server/markdown.ts`](src/lib/server/markdown.ts)). Raw HTML in a
+  post is discarded, the result is sanitised, and only `http(s)` and `mailto`
+  links survive (no `javascript:` or `data:` URLs).
+- Nothing is fetched at request time, so there is no API key to leak and no
+  admin panel to attack. The only server code left is a small redirect for
+  language-less URLs.
+
+## Importing from Medium
+
+```bash
+pnpm import:medium           # adds stories that aren't in posts/ yet
+pnpm import:medium --force   # re-imports and overwrites them
 ```
-BACKEND_URL=https://demo.ghost.io
-KEY=22444f78447824223cefc48062
+
+The importer reads the Medium RSS feed, converts each story to Markdown,
+downloads its images (from Medium's CDN only) as resized WebP files under
+`static/media/<slug>/` and writes `posts/<slug>.md`. Per-story slug or title
+fixes go in `OVERRIDES` at the top of
+[`scripts/import-medium.mjs`](scripts/import-medium.mjs). The feed only lists
+the 10 most recent stories.
+
+## Site content
+
+- Name, links, jobs, projects, talks and books:
+  [`src/lib/site.ts`](src/lib/site.ts)
+- Interface text in Portuguese and English: [`src/lib/i18n.ts`](src/lib/i18n.ts)
+- Colours, type and shared styles: [`src/app.css`](src/app.css)
+- Portrait woodcut, photos and logos are generated from `assets/` with
+  `pnpm images`.
+
+## Development
+
+Requires Node 22.17 or newer and pnpm.
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:5173
+pnpm check      # types
+pnpm lint       # prettier + eslint
+pnpm build      # prerenders everything into .vercel/output
+pnpm preview
 ```
 
-Henceforth, the project should correctly autoload either method to retrieve posts. 
+`GITHUB_TOKEN` (optional, build time) raises the GitHub API rate limit for the
+"Tinkering on GitHub" list on the home page. If the request fails, the page
+links to GitHub instead.
 
-
-# Next Steps Roadmap
-
-This is an early development version. I am currently considering:
-
-- [X] Support for JSON safety using Zod instead of class-transformer
-- [x] Adjust bookmarks
-- [X] Support for detecting theme's colors.
-- [ ] Zoom button controls (`+` / `-` / `reset`).
-- [ ] Add Spotify API because why not?
-- [X] Ignoring files or directories.
-- [X] Improve landing page splitting work from bio.
-- [x] Optional autostart.
-
-
-# SvelteKit Blog Template
-
-A SvelteKit blog template built on mdsvex, tailwind, Typescript, GhostCMS.
-
-
-# Credits (copied from the original's)
-
-- [pngwn](https://github.com/pngwn) for mdsvex and helping me with the `mdsvex-relative-images` plugin
-  - https://github.com/pngwn/MDsveX/discussions/246#discussioncomment-720947
-- Tailwind's ["Spotlight" blog template](https://spotlight.tailwindui.com/)
-  - Overall theme is heavily based on this template
-- All who have contributed!
-
-  <a href="https://github.com/mattjennings/sveltekit-blog-template/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=mattjennings/sveltekit-blog-template" />
-  </a>
+Deployed on Vercel with `@sveltejs/adapter-vercel`.

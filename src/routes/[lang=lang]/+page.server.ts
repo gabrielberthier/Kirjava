@@ -1,27 +1,8 @@
-import { PostLoaderFactory } from '$services/posts/post-fetcher-factory'
+import { getPosts } from '#lib/server/posts.ts'
+import { getRecentRepositories } from '#lib/server/github.ts'
 import type { PageServerLoad } from './$types'
-import type { IPostResponse } from '$domain/models/post'
-import type { PojoHttpException } from '$services/http/exceptions/http-exceptions'
 
-export const load: PageServerLoad = async function load({setHeaders}) {
-  const postsDataProvider = PostLoaderFactory.get()
-  const allPosts = await postsDataProvider.all(1, 4)
-
-  let posts: IPostResponse[] = []
-  let postError: PojoHttpException | null = null
-
-  if (allPosts.isErr()) {
-    postError = allPosts.error.toPojo()
-    console.error(postError)
-  } else {
-    setHeaders({
-      'cache-control': `max-age=${1200}`
-    })
-    posts = allPosts.value.posts
-  }
-
-  return {
-    posts,
-    postError
-  }
-}
+export const load: PageServerLoad = async () => ({
+	posts: getPosts().slice(0, 4),
+	repositories: await getRecentRepositories()
+})

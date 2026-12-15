@@ -1,10 +1,12 @@
 ---
 title: Python Type Hints - howto
-slug: python-type-hints
-date_published: 2023-04-26T19:40:28.000Z
-date_updated: 2023-04-26T19:45:40.000Z
-tags: articles, article, python
-excerpt: Python é uma linguagem de tipagem dinâmica. Isso significa que o interpretador Python faz a verificação de tipo apenas enquanto o código é executado e que o tipo de uma variável pode mudar ao longo de seu tempo de vida.
+description: Python é uma linguagem de tipagem dinâmica. Isso significa que o interpretador Python faz a verificação de tipo apenas enquanto o código é executado.
+date: 2023-04-26T19:40:28.000Z
+updated: 2023-04-26T19:45:40.000Z
+tags:
+  - python
+  - typing
+lang: pt-BR
 ---
 
 ## Tipagem
@@ -270,7 +272,7 @@ Ainda que dataclasses NÃO OBRIGUEM a passar valores com a tipagem esperada, ele
 
 Como parte da sintaxe de unpacking do Python, podemos passar unpacked dicts como parâmetros para uma dataclass, sem necessitar de inúmeros parâmetros para montar um objeto ou dict.
 
-```python   
+```python
      # Não usando dataclasses
       def create_user_details(self, name, tax_id, favourite_taylor_swift_song, shoe_number = 42) -> dict:
       """ Faz algo com os parâmetros e retorna um dict
